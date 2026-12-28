@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ôn thi Kiểm tra đánh giá ngoại ngữ</title>
+<meta name="claude:search" content="Trang ôn thi Language Testing and Assessment: lý thuyết, mẹo, mười hai đề thi thử chấm thang 10, bài thiết kế đề nghe lớp 10 và phần tổng ôn.">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef4f3;--card:#fff;--ink:#14324a;--line:#b9d0cf;--pen:#c02f3c;--ok:#1c7a4f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1d27;--card:#172a37;--ink:#e3eef0;--line:#35505e;--pen:#ff8a90;--ok:#6fd3a0;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f1d27;--card:#172a37;--ink:#e3eef0;--line:#35505e;--pen:#ff8a90;--ok:#6fd3a0;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 'Be Vietnam Pro',system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.3;border-bottom:3px double var(--pen);padding-bottom:10px}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:7px 13px;cursor:pointer;text-align:left}
+nav button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.q,details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin:12px 0}
+summary{cursor:pointer;font-weight:600}
+.o{display:block;width:100%;margin:6px 0}
+.o b{display:inline-block;width:1.6em;height:1.6em;line-height:1.6em;text-align:center;border:1.5px solid;border-radius:50%;margin-right:8px;font-size:.8rem}
+.o.r{border-color:var(--ok);color:var(--ok);font-weight:600}.o.w{border-color:var(--pen);color:var(--pen)}
+.r b,.w b{background:currentColor}
+.ex{margin:8px 0 0;color:var(--pen)}
+textarea{width:100%;box-sizing:border-box;min-height:130px;font:inherit;background:var(--bg);color:inherit;border:1px solid var(--line);border-radius:6px;padding:8px}
+blockquote{margin:10px 0;border-left:4px solid var(--pen);padding-left:12px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+#score{font-weight:800}input{font:inherit;width:5em;background:var(--bg);color:inherit;border:1px solid var(--line);border-radius:6px}.fb{white-space:pre-line}h3{margin-top:28px}
+</style></head><body><main>
+<h1>Ôn thi Kiểm tra đánh giá dạy học ngoại ngữ</h1>
+<nav id="nav"></nav><div id="view"></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const fold=(t,h,o)=>`<details ${o?'open':''}><summary>${t}</summary>${h}</details>`;
+const ul=s=>'<ul>'+s.split('|').map(x=>`<li>${x}</li>`).join('')+'</ul>';
+
+const theory=()=>`<p>Bấm từng mục để mở. Thuật ngữ giữ tiếng Anh vì đề thi dùng tiếng Anh.</p>`+[
+['Chương 1: Khái niệm cơ bản',"<b>Testing</b>: đo chính thức bằng câu hỏi/nhiệm vụ. <b>Assessment</b>: rộng hơn, gồm cả quan sát, portfolio, peer review. <b>Evaluation</b>: phán xét giá trị, chất lượng (vd. có nên sửa khóa học).|<b>Placement</b> xếp lớp; <b>Diagnostic</b> tìm điểm mạnh, yếu; <b>Achievement</b> đo mục tiêu khóa học đã đạt; <b>Proficiency</b> đo năng lực chung, không phụ thuộc khóa học.|<b>High/Low-stakes</b>: hệ quả lớn/nhỏ. <b>Norm-referenced</b> so với người khác; <b>Criterion-referenced</b> so với chuẩn.|<b>Validity</b> đo đúng cái cần đo (content: phủ mục tiêu; construct: đúng năng lực; face: trông đúng). <b>Reliability</b> nhất quán. <b>Practicality</b> khả thi. <b>Fairness</b> không thiên lệch.|<b>Washback</b>: tác động của bài thi lên dạy và học, tích cực hoặc tiêu cực."],
+['Chương 2: Viết câu trắc nghiệm (MCQ)',"Ưu điểm: efficiency, objectivity, versatility, diagnostic function.|Cấu trúc: <b>stem</b> (câu dẫn), <b>options</b>, <b>key</b> (đáp án), <b>distractors</b> (phương án nhiễu).|Câu tốt: rõ, bám mục tiêu, nhiễu hợp lý, chỉ một đáp án, công bằng, đa dạng mức tư duy.|Lỗi: trick question, mơ hồ, lộ đáp án (độ dài, ngữ pháp), lạm dụng All/None of the above, hỏi chuyện vặt, stem thiếu ngữ cảnh.|Nhiễu hợp lý: cùng từ loại, cùng trường nghĩa, phản ánh lỗi người học hay mắc."],
+['Chương 3: Nghe và Đọc',"Nghe: <b>bottom-up</b> (âm, từ, ngữ pháp), <b>top-down</b> (kiến thức nền, dự đoán), <b>interactive</b> (cả hai).|Nghe theo mục đích: gist, detail, inference; theo cách: intensive, extensive.|Dạng bài nghe: MCQ, True/False, gap-fill, matching, note-taking, sequencing.|Đọc: <b>skimming</b> ý chính; <b>scanning</b> tìm chi tiết; <b>intensive</b> đọc kỹ; <b>extensive</b> đọc giải trí.|Dạng bài đọc: MCQ, cloze, matching headings, information transfer, short answer.|Nguyên tắc: validity, reliability, practicality, authenticity, washback.|Nghe là input thoáng qua; đọc thì xem lại được.|A2: thông tin hiển ngôn. B1: ý chính + chi tiết. B2: suy luận, thái độ."],
+['Chương 4: Nói và Viết',"Năng lực nói: <b>linguistic</b> (từ, ngữ pháp, phát âm), <b>discourse</b> (mạch lạc, lượt lời), <b>sociolinguistic</b> (phù hợp ngữ cảnh), <b>strategic</b> (sửa đứt quãng, diễn đạt lại).|Dạng nói: reading aloud/repetition, interview, role play, discussion/debate, presentation.|<b>Holistic</b>: một điểm theo ấn tượng chung. <b>Analytic</b>: chấm riêng từng tiêu chí.|Tiêu chí nói: fluency, pronunciation, lexical resource, grammar. Viết: content, organization, language, mechanics.|Viết cần: linguistic, discourse, pragmatic knowledge, cognitive skills.|Dạng viết: controlled, guided, free, integrated.|Công bằng khi chấm: rubric rõ, tập huấn giám khảo, chấm ẩn tên, nhiều người chấm, điều kiện như nhau."],
+['Chương 5: Ngữ pháp và Từ vựng',"Ngữ pháp: <b>form</b> (biết quy tắc) và <b>use</b> (dùng đúng ngữ cảnh). Accuracy là đúng; fluency là trôi chảy.|Dạng: MCQ, error correction, sentence completion, transformation, gap-fill.|Từ vựng: <b>form</b> (chính tả, phát âm, cấu tạo), <b>meaning</b> (nghĩa, đồng/trái nghĩa), <b>use</b> (collocation, ngữ cảnh).|<b>Range/breadth</b>: biết nhiều từ; <b>depth</b>: biết sâu một từ.|Dạng: matching, MCQ, cloze, word formation, collocation completion."],
+['Bổ sung: Ma trận đề và công nghệ',"<b>Test specification matrix (table of specifications)</b>: bản thiết kế đề, nối chuẩn đầu ra, nội dung, mức tư duy, dạng câu, số câu, điểm.|Lợi ích: content validity, nhất quán, công bằng, khả thi, dễ rà soát.|7 bước: mục đích và đối tượng → chuẩn đầu ra, nội dung → dạng câu → trọng số, mức tư duy → ma trận và đặc tả → viết câu, đáp án → rà soát, thử nghiệm, chỉnh sửa.|Số câu = trọng số (%) × tổng số câu / 100. Vd: 40 câu × 40% = 16.|Bloom: Remember, Understand, Apply, Analyze, Evaluate, Create. Khó không đồng nghĩa với bậc tư duy cao.|Công nghệ: thi online, thi thích ứng, AI chấm và phản hồi. Thách thức: đường truyền, bảo mật, thiên lệch, validity, reliability."]
+].map(x=>fold(x[0],ul(x[1]))).join('');
+
+const tips=()=>fold('Cấu trúc đề (75 phút, 10 điểm)','<div class="tw"><table><tr><th>Phần</th><th>Nội dung</th><th>Điểm</th><th>Gợi ý giờ</th></tr><tr><td>I.A</td><td>10 câu trắc nghiệm</td><td>2,5</td><td>12 phút</td></tr><tr><td>I.B</td><td>2 câu trả lời ngắn</td><td>1,5</td><td>13 phút</td></tr><tr><td>II</td><td>Thiết kế bài nghe lớp 10 từ script cho sẵn</td><td>6</td><td>45 phút + 5 phút soát</td></tr></table></div>',1)+
+fold('Phần II: học thuộc khung 5 mục',ul('<b>Purpose & construct (1đ)</b>: "This task assesses Grade 10 students’ ability to listen for specific information and main ideas."|<b>Format & description (1,5đ)</b>: "Three-option multiple choice, 5 items. Students listen twice and choose the best answer. Items follow the order of the script."|<b>Instructions (0,5đ)</b>: "You will hear the recording TWICE. Choose A, B or C. You have 30 seconds to read the questions first."|<b>5 items + key (2đ)</b>: 1 câu gist, 3 câu detail, 1 câu inference.|<b>Justification (1đ)</b>: validity (đo nghe, bám script), reliability (một đáp án, chấm khách quan), practicality (ngắn, chấm nhanh), authenticity (tình huống thật).'),1)+
+fold('Mẹo tránh mất điểm',ul('Không bịa thông tin ngoài script.|Câu hỏi đi theo thứ tự trong bài nghe.|Nhiễu nên lấy từ chi tiết có nghe thấy nhưng sai.|Các phương án dài tương đương, cùng từ loại.|Gap-fill: ghi rõ "NO MORE THAN TWO WORDS".'))+
+fold('Mẹo nhớ lý thuyết',ul('Placement = xếp lớp, Diagnostic = chẩn bệnh, Achievement = học được gì, Proficiency = giỏi cỡ nào.|Validity = đúng cái cần đo; Reliability = đo lần nào cũng ổn định.|Trả lời ngắn theo công thức: định nghĩa → phân biệt → 1 ví dụ lớp học.'));
+
+// [câu hỏi, đúng, sai, sai, sai, giải thích]; mỗi đề lấy câu cách nhau 4
+const Q=`Observing students' participation in discussions is an example of|informal assessment|standardised testing|programme evaluation|proficiency testing|Quan sát trên lớp là đánh giá không chính thức.
+A pre-course writing task to find weaknesses in organising ideas is a ___ test.|diagnostic|placement|achievement|proficiency|Mục đích là tìm điểm yếu.
+IELTS Academic is mainly a ___ test.|proficiency|achievement|diagnostic|placement|Đo năng lực chung, không theo khóa học nào.
+Ranking students to find the top 20% is|norm-referenced|criterion-referenced|diagnostic|low-stakes|So thí sinh với nhau.
+A grammar-only placement test places students wrongly for speaking. The main problem is|construct validity|inter-rater reliability|practicality|face-to-face bias|Bài thi không đo đúng năng lực cần đo.
+Two trained raters give similar scores. This shows|reliability|face validity|washback|authenticity|Nhất quán giữa người chấm.
+A speaking test leads teachers to use more pair work. This is|positive washback|negative washback|content validity|practicality|Bài thi tác động tốt đến việc dạy.
+In an MCQ, the incorrect but plausible options are called|distractors|stems|keys|prompts|Key là đáp án đúng, stem là câu dẫn.
+The correct option being much longer than the others is|a clue that reveals the key|a sign of authenticity|a plausible distractor|a trick stem|Thí sinh đoán được nhờ độ dài.
+Which is NOT a listed advantage of MCQs?|Testing spontaneous speech|Efficiency|Objectivity|Diagnostic function|MCQ không đo được nói tự phát.
+"Choose the synonym for big: enormous, large, giant, huge." The flaw is|more than one option is correct|the stem is too long|it uses a passage|it has too few options|Vi phạm yêu cầu một đáp án duy nhất.
+A plausible distractor should|reflect common learner errors|be obviously unrelated|use a different word class|be the longest option|Nhiễu phải hấp dẫn người chưa nắm bài.
+Which question tests higher-order thinking?|What can be inferred about the writer's attitude?|What is the past tense of "go"?|What colour was the pen?|How is "receive" spelled?|Suy luận là bậc cao hơn ghi nhớ.
+Which stem best tests grammar in use?|If she ___ here now, she would help us.|Choose a form of "to be".|Name the tense of "went".|What is a verb?|Kiểm tra vận dụng trong ngữ cảnh.
+Predicting meaning from background knowledge is ___ processing.|top-down|bottom-up|phonological|extensive|Bottom-up là giải mã âm, từ.
+"How does the speaker feel?" assesses listening for|inference|gist|specific detail|dictation|Cảm xúc thường phải suy ra.
+Looking through a timetable to find one departure time is|scanning|skimming|extensive reading|intensive reading|Tìm một chi tiết cụ thể.
+Reading quickly to get the main idea is|skimming|scanning|decoding|cloze|Skimming = đọc lấy ý chính.
+Compared with reading input, listening input is|transient|permanent|easier to re-check|always shorter|Âm thanh trôi qua, khó kiểm tra lại.
+At A2 level, listening tasks mainly focus on|explicit, simple information|evaluating arguments|speaker's implied stance|academic lectures|A2 dùng thông tin hiển ngôn.
+Which task asks students to put events in order?|Sequencing|Matching headings|Cloze|Reading aloud|Sequencing = sắp xếp trình tự.
+Paraphrasing to repair a breakdown shows ___ competence.|strategic|linguistic|discourse|sociolinguistic|Chiến lược xử lý khi bí.
+Choosing a suitable register belongs to ___ competence.|sociolinguistic|strategic|linguistic|discourse|Phù hợp với ngữ cảnh xã hội.
+Scoring content, organisation, language and mechanics separately is|analytic scoring|holistic scoring|norm referencing|blind marking|Chấm từng tiêu chí.
+Reading an article and then writing a summary and opinion is|an integrated task|controlled writing|reading aloud|a role play|Kết hợp đọc và viết.
+Which speaking task best assesses interaction in a real-life situation?|Role play|Repetition|Reading aloud|Dictation|Role play mô phỏng giao tiếp.
+Removing student names before marking essays helps|fairness|authenticity|washback|face validity|Giảm thiên vị khi chấm.
+A main advantage of computer-based speaking tests is that|all candidates get the same prompts|the examiner can probe freely|interaction is more natural|no scoring is needed|Tăng reliability.
+"They built the house in 1990. Change into passive." is|transformation|error correction|matching|cloze|Biến đổi câu.
+"Make a decision", not "do a decision", concerns|collocation (use)|spelling (form)|antonymy|word stress|Thuộc khía cạnh use.
+"help → helpful" tests|word formation|collocation|skimming|transformation into passive|Cấu tạo từ.
+Vocabulary depth refers to|how well a word is known|how many words are known|reading speed|word frequency only|Range là số lượng, depth là độ sâu.
+In grammar item testing, the usual priority is|accuracy|fluency|delivery|intonation|Ngữ pháp ưu tiên độ chính xác.
+She has lived here ___ 2010.|since|for|during|from|since + mốc thời gian.
+"Knowing V-ed forms the past simple" is knowledge of|form|use|fluency|discourse|Biết quy tắc hình thức.
+A test specification matrix is mainly a|test blueprint|scoring rubric for speaking|list of student grades|textbook syllabus|Bản thiết kế đề.
+A blueprint most directly supports|content validity|pronunciation|test anxiety|extensive reading|Bảo đảm phủ nội dung đại diện.
+A 40-item test gives Reading 40% weight. How many reading items?|16|10|14|20|40 × 40 / 100 = 16.
+Which statement about item format is correct?|A format does not determine the cognitive level|MCQs only test recall|Harder items are always higher-order|Essays are always valid|Mức tư duy tùy yêu cầu của câu.
+A challenge of online assessment is|test security|faster feedback|progress tracking|automated scoring|Ba phương án còn lại là lợi ích.`.split('\n').map(l=>l.split('|'));
+
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const S=`How do testing, assessment, and evaluation differ?|Testing is a formal method of measuring ability, such as a mid-term test. Assessment is broader and includes informal methods, such as observing participation. Evaluation is a judgement about the quality of learning or a programme, such as deciding whether a course should be revised.
+How do placement, diagnostic, achievement, and proficiency tests differ?|They differ in purpose. Placement tests assign students to a level; diagnostic tests find strengths and weaknesses; achievement tests measure what was learned in a course; proficiency tests measure general ability regardless of any course, for example IELTS.
+What are the main principles of good language testing?|Validity (measuring what is intended), reliability (consistent results), practicality (manageable time, cost and resources) and fairness (no bias, equal access). For example, a listening test should measure listening, and two raters should give similar scores.
+How does washback influence teaching and learning?|Washback is the effect of a test on classroom practice. It is positive when an interactive speaking test encourages pair work, and negative when a writing test marks only grammar, so students ignore ideas and organisation.
+What are the components of an MCQ?|A stem, which presents the question or problem, and several options. One option is the key (correct answer); the others are distractors, which are plausible but incorrect.
+What makes a distractor plausible?|It looks reasonable to a student who has not mastered the content. It has the same word class and grammatical form as the key, belongs to a related meaning area, reflects common learner errors and has a similar length.
+What are common flaws in MCQs?|Trick questions, ambiguous wording, more than one correct answer, clues from grammar or option length, overuse of All or None of the above, and testing trivial facts. These reduce validity and reliability.
+How can MCQs assess application or inference?|Give a context and require students to use information, not recall it. For example: “What can be inferred about the writer’s attitude?” or “If she ___ here, she would help us.”
+How do bottom-up and top-down processes differ?|Bottom-up processing builds meaning from sounds, words and grammar, as in dictation. Top-down processing uses background knowledge and context to predict meaning, for example guessing the topic from the word “Olympics”. Listeners usually combine both.
+What types of listening can be assessed?|Listening for gist (main topic), for detail (a time or place) and for inference (a speaker’s feeling or purpose). Listening may also be intensive or extensive.
+Which listening tasks suit Grade 10 learners?|Multiple choice, True/False, gap-fill, matching, note-taking and sequencing, using short, clear recordings on familiar topics at about A2 to B1 level.
+How can four major test-quality principles be applied to listening tasks?|Validity: questions depend on the recording and test listening. Reliability: one clear answer and a fixed key. Practicality: short recording and quick marking. Authenticity: real-life situations and natural speech.
+How do skimming and scanning differ?|Skimming is fast reading for the general idea, such as the topic of a news article. Scanning is searching for a specific detail, such as a departure time on a timetable.
+What components of speaking competence can be assessed?|Linguistic competence, discourse competence, sociolinguistic competence and strategic competence, for example repairing a breakdown by paraphrasing.
+Which speaking task types are commonly used?|Reading aloud or repetition (pronunciation), interviews (spontaneous answers), role plays (interaction in real situations), discussions or debates (exchanging and defending ideas) and presentations (organised extended speech).
+How do holistic and analytic scoring differ?|Holistic scoring gives one mark for the overall performance and is quick. Analytic scoring marks criteria separately, such as fluency and grammar; it takes longer but gives clearer feedback and more consistent results.
+What should teachers consider in writing assessment?|A clear task with audience and purpose, a suitable level, a clear rubric (content, organisation, language, mechanics), trained or multiple raters, anonymous marking, enough time and positive washback.
+How does testing grammar form differ from testing use?|Testing form checks whether students know a rule, for example choosing the past tense of a verb. Testing use checks whether they apply it meaningfully in context, for example completing a dialogue.
+What formats can assess grammar?|Multiple choice, error correction, sentence completion, transformation (active to passive) and gap-filling. Cloze passages and short dialogues assess grammar in context.
+What are the dimensions of vocabulary knowledge?|Form (spelling, pronunciation, word parts), meaning (definitions, synonyms, antonyms) and use (collocation and context). It also has breadth, the number of words known, and depth, how well they are known.
+Why assess vocabulary in context?|Context shows whether students understand the meaning and use a word appropriately, including collocation. It is more authentic than isolated synonym memorisation.
+What is a test specification matrix used for?|It plans a test before items are written: which outcomes and content are tested, at which cognitive levels, with what item types, how many items and how many marks.
+How does a blueprint support content validity?|It links every item to a learning outcome and sets weights according to teaching emphasis, so the test samples the course representatively and no area is over- or under-tested.
+What are the benefits of technology in assessment?|Automatic scoring, immediate feedback, efficient delivery, recordings for re-scoring, adaptive testing and easy tracking of progress.
+What challenges may arise in online assessment?|Unequal access to devices and internet, technical failures, cheating and data security, bias in automated scoring, and threats to validity and reliability.`.split('\n').map(l=>l.split('|'));
+const M=['Multiple choice','Listen and circle A, B or C.'],TF=['True/False','Listen and write T (True) or F (False).'],G=['Gap-fill','Complete the sentences with NO MORE THAN TWO WORDS OR A NUMBER.'];
+// [title, script, [format, instruction], construct, items[], key[], authenticity]
+const U=[
+['Unit 1: Family life','Hi, I’m Minh. There are five people in my family, and we all share the housework. My mum usually cooks because she loves trying new dishes. My dad does the shopping on his way home from work. I wash the dishes every evening, and my sister Hoa waters the plants. My grandmother is seventy-two, so we don’t let her do heavy work, but she often helps fold the clothes. On Sundays we clean the house together. I used to think it was boring, but now I enjoy it because we talk and laugh a lot while we work.',M,'gist, specific information and simple inference',
+['What is Minh mainly talking about?\nA. How his family shares housework   B. His mum’s new dishes   C. His grandmother’s health','Who does the shopping?\nA. Minh’s mum   B. Minh’s dad   C. Minh’s sister','What does Minh do every evening?\nA. Waters the plants   B. Folds the clothes   C. Washes the dishes','When does the family clean the house together?\nA. On Saturdays   B. On Sundays   C. Every evening','How does Minh feel about cleaning with his family now?\nA. He enjoys it.   B. He finds it boring.   C. He finds it too hard.'],['A','B','C','B','A'],'a teenager describing family routines'],
+['Unit 2: Humans and the environment','Good morning, everyone. This month our school is starting a Green Week to help students live in a greener way. It begins on Monday, the fifth of May. First, please walk or cycle to school if you live near here. Second, bring your own water bottle, because the canteen will stop selling drinks in plastic bottles that week. Third, turn off the lights and fans when you leave the classroom. On Friday, there will be a book exchange in the library. You can bring old books and take home different ones for free. The class that saves the most electricity will receive twenty young trees for the school garden.',TF,'specific information and details',
+['Green Week starts on Monday, 5 May.','All students must cycle to school.','The canteen will not sell drinks in plastic bottles during Green Week.','Students have to pay for books at the book exchange.','The winning class will receive young trees.'],['T','F','T','F','T'],'a school announcement'],
+['Unit 3: Music','Welcome to Teen Radio. Our guest today is Linh, a sixteen-year-old singer from Hue. Linh started singing when she was six, and her first teacher was her grandfather. Two years ago, she learned to play the guitar by watching online videos. Now she writes her own songs, mostly about friendship and school life. Last summer, she took part in a city talent show and won second prize. Linh says she was so nervous that her hands were shaking. Her next performance will be at a charity concert on the twentieth of December. All the money from the tickets will help children in mountain areas.',G,'listening for specific information',
+['Linh started singing when she was ______ years old.','Her first teacher was her ______.','Her songs are mostly about friendship and ______.','In the talent show, she won ______ prize.','The money from the concert will help children in ______ areas.'],['six / 6','grandfather','school life','second / 2nd','mountain / mountainous'],'a radio interview'],
+['Unit 4: For a better community','Here are five students talking about their volunteer work. One. I’m An. Every Saturday I visit a home for the elderly and read newspapers to them. Two. My name’s Binh. I teach basic English to children in my village on Sunday mornings. Three. I’m Chi. After heavy rain, my friends and I pick up rubbish along the river. Four. I’m Dung. I’m good at computers, so I help the local library put its book list online. Five. My name’s Giang. I cook simple meals with my aunt and we give them to patients at the hospital.',['Matching','Match each student (1–5) with an activity (A–F). There is ONE extra activity.'],'listening for gist and matching it with a paraphrase',
+['An','Binh','Chi','Dung','Giang\n\nA. Cleaning up the environment\nB. Preparing food for sick people\nC. Keeping old people company\nD. Raising money for a school\nE. Giving lessons to children\nF. Using technology to support a library'],['C','E','A','F','B'],'young people talking about volunteering'],
+['Unit 5: Inventions','Today I’d like to tell you about a small invention made by students at our school. It is called the Smart Plant Pot. The team has four members, and they spent three months building it. The pot has a sensor that checks how dry the soil is. When the soil is too dry, a small pump gives the plant water automatically. The pot gets its power from a solar panel, so it doesn’t need batteries. It costs about two hundred thousand dong to make. The biggest problem was that the first pump was too strong and often washed the soil away. The team now hopes to make a bigger version for school gardens.',['Note-taking','Complete the notes with NO MORE THAN THREE WORDS OR A NUMBER.'],'listening for key details and organising them',
+['Time needed to build: ______','The sensor checks: how ______ is','Source of power: ______','Cost: about ______ dong','First problem: the pump was ______'],['three / 3 months','dry the soil','a solar panel','200,000','too strong'],'a student presentation of a school project'],
+['Unit 6: Gender equality','My aunt Mai is a pilot, but becoming one was not easy. When she was at school, she loved maths and physics and dreamed of flying. Some relatives told her that flying was a job for men and that she should become a teacher. Her parents, however, encouraged her to try. After finishing high school, she studied English for a year to improve her language skills. Then she joined a flight training course, where she was one of only three women in a class of thirty. She worked very hard and passed all her tests. Today she flies passengers across Asia, and she often visits schools to tell girls not to give up.',['Sequencing','Number the events from 1 to 5 in the order you hear them.'],'understanding the sequence of events',
+['____ She joined a flight training course.','____ She studied English for a year.','____ She visits schools to encourage girls.','____ Some relatives advised her to be a teacher.','____ She dreamed of flying.'],['4','3','5','2','1'],'a personal story about a family member'],
+['Unit 7: Viet Nam and international organisations','Lan: Nam, you look excited. What happened? Nam: I’ve joined a project supported by UNICEF at our youth centre. Lan: Really? What is it about? Nam: It helps children learn how to stay safe online. Lan: What do you do there? Nam: I design posters and help at the workshops. Lan: How often do you go? Nam: Twice a week, on Wednesday and Saturday afternoons. Lan: Was it difficult at first? Nam: Yes. I was shy about speaking in front of people, but I’m much more confident now. Lan: Can I join too? Nam: Sure. Just fill in the form on the centre’s website before the end of this month.',M,'listening for details and simple inference',
+['What is the project about?\nA. Protecting forests   B. Staying safe online   C. Learning foreign languages','What does Nam do in the project?\nA. Designs posters   B. Writes the website   C. Raises money','How often does Nam go there?\nA. Once a week   B. Twice a week   C. Every day','How has Nam changed?\nA. He is more confident.   B. He is shyer.   C. He is busier at school.','What does Lan have to do to join?\nA. Call UNICEF   B. Meet a teacher   C. Complete an online form'],['B','A','B','A','C'],'a conversation between friends'],
+['Unit 8: New ways to learn','Good afternoon, class. From next week, we will try a new way of learning called the flipped classroom. Before each lesson, you will watch a short video at home. Each video is about ten minutes long. While watching, please write down at least two questions. In class, we won’t spend much time on explanations. Instead, you will work in groups of four to discuss your questions and do practice tasks. You can use your phone or a laptop to watch the videos. If you don’t have internet at home, you can use the computer room, which is open until five thirty. At the end of each month, you will give me your feedback.',G,'listening for specific information',
+['The new way of learning is called the ______ classroom.','Each video is about ______ minutes long.','Students should write down at least ______ questions.','In class, students work in groups of ______.','The computer room is open until ______.'],['flipped','ten / 10','two / 2','four / 4','5:30 / five thirty'],'a teacher’s classroom announcement'],
+['Unit 9: Protecting the environment','Sea turtles have lived in our oceans for millions of years, but today many of them are in danger. In some places, people take their eggs or catch the adults. Plastic bags are another serious problem because turtles may think they are jellyfish and eat them. Bright lights near beaches can also confuse baby turtles, so they walk away from the sea. In Viet Nam, Con Dao is a well-known place where turtles come to lay eggs. Every year, volunteers help the park staff move eggs to safe areas and release baby turtles into the sea. We can help too, by using less plastic and never buying products made from turtles.',TF,'gist, details and cause and effect',
+['The talk is mainly about threats to sea turtles and ways to protect them.','Turtles may eat plastic bags because they mistake them for jellyfish.','Bright lights help baby turtles find the sea.','Volunteers in Con Dao work with park staff.','The speaker suggests buying turtle products to support local people.'],['T','T','F','T','F'],'an informative talk on wildlife'],
+['Unit 10: Ecotourism','Thank you for calling Green Valley Tours. Our two-day eco-tour leaves every Saturday at seven in the morning from the city bus station. On the first day, you will walk through the forest with a local guide and have lunch beside a waterfall. In the evening, you will stay with a local family and learn to cook traditional food. On the second day, you can visit a village where people make baskets by hand. The price is nine hundred thousand dong per person, including meals. Please wear comfortable shoes and bring a raincoat. We ask visitors not to leave any rubbish and not to pick flowers.',M,'listening for specific information and simple inference',
+['When does the tour leave?\nA. Every Sunday at 7 a.m.   B. Every Saturday at 7 a.m.   C. Every Saturday at 7 p.m.','Where will visitors have lunch on the first day?\nA. Beside a waterfall   B. At a bus station   C. In a restaurant','Where will visitors stay in the evening?\nA. In a hotel   B. In a tent   C. With a local family','What should visitors bring?\nA. A raincoat   B. Flowers   C. Cooking tools','Why are visitors asked not to pick flowers?\nA. The flowers are sold.   B. The tour aims to protect nature.   C. The guide wants to pick them.'],['B','A','C','A','B'],'a recorded phone message from a tour company']];
+
+U.push(
+['Đề giữa kì 1 (Unit 1–3)','Hello, I’m Mai, and this is my weekend. On Saturday mornings, my family cleans the house. My brother sweeps the floor and I clean the windows. In the afternoon, I join the Green Club at school. Last week we collected used paper and sold it to buy plants for our classroom. On Saturday evenings, I have a piano lesson. I started two years ago, and although it was difficult at first, I love it now. On Sunday we visit my grandparents. Next month, I will play the piano at my grandmother’s birthday party, so I am practising very hard.',M,'gist, specific information and simple inference',['What is Mai talking about?\nA. Her weekend activities   B. Her school subjects   C. Her summer holiday','What does Mai do on Saturday mornings?\nA. Sweeps the floor   B. Cleans the windows   C. Cooks lunch','What did the club do with the money?\nA. Bought plants   B. Bought paper   C. Paid for lessons','When did Mai start learning the piano?\nA. Last week   B. Last month   C. Two years ago','Why is Mai practising hard?\nA. She has an exam.   B. She will perform at a party.   C. Her brother asked her.'],['A','B','A','C','B'],'a teenager describing her weekend'],
+['Đề cuối kì 1 (Unit 1–5)','Good morning. I’m Mr. Tuan, and I have some news about our Community Day on Saturday, the twentieth of December. We will start at eight o’clock in the school yard. Class 10A will sell old books, and the money will go to a children’s home. Class 10B will show their inventions, including a bin that opens by itself. After lunch, the school band will give a short concert. Parents are welcome, but please ask them not to drive into the school because the yard will be crowded. We also need ten volunteers to clean up at four o’clock. If you are interested, write your name on the list outside my office by Wednesday.',G,'listening for specific information and details',['Community Day starts at ______ o’clock.','Class 10A will sell old ______.','Class 10B’s bin ______ by itself.','The school needs ______ volunteers.','Volunteers should sign up by ______.'],['eight / 8','books','opens','ten / 10','Wednesday'],'a school event announcement']);
+const G4=[[0,7,2],[7,14,2],[14,21,2],[21,28,1],[28,35,2],[35,40,1]];
+const C=[['p','Purpose & construct',1],['f','Format & description',1.5],['i','Instructions',.5],['q','5 items + key',2],['j','Justification',1]];
+const name=e=>e<10?'Đề '+(e+1)+' · '+U[e][0]:U[e][0];
+const get=k=>{try{return localStorage.getItem(k)||''}catch(x){return ''}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(x){}};
+let sample=null,cur=null;
+if(window.claude)claude.use('sample').then(s=>sample=s);
+const model=u=>`Format: ${u[2][0]}\nInstructions: ${u[2][1]} You will hear the recording TWICE.\n\n${u[4].map((x,n)=>(n+1)+'. '+x).join('\n')}\n\nKey: ${u[5].map((k,n)=>(n+1)+'. '+k).join('; ')}`;
+const num=(id,max)=>`<p>Điểm: <input type="number" id="${id}" data-m="${max}" min="0" max="${max}" step="0.25"> / ${max}</p>`;
+const area=(k,label)=>`<textarea data-s="${k}" aria-label="${label}" placeholder="${label}"></textarea>`;
+function list(){return '<p>Mỗi đề 10 điểm: 10 trắc nghiệm (2,5), 2 câu ngắn (1,5), thiết kế bài nghe (6). Trắc nghiệm đổi ngẫu nhiên mỗi lần mở.</p>'+U.map((u,e)=>`<p><button data-e="${e}">${name(e)}${get('best'+e)?' — cao nhất: '+get('best'+e):''}</button></p>`).join('')}
+function exam(e){
+  const u=U[e],qs=shuf(G4.flatMap(g=>shuf(Q.slice(g[0],g[1])).slice(0,g[2]))),ss=[S[e],S[e+12]];
+  cur={e,u,qs,ss};
+  return `<h2>${name(e)}</h2><h3>I.A. Trắc nghiệm (2,5đ)</h3>`+qs.map((q,i)=>`<div class="q" data-x><b>${i+1}. ${q[0]}</b>${shuf(q.slice(1,5)).map((o,j)=>`<button class="o" ${o===q[1]?'data-k':''}><b>${'ABCD'[j]}</b><span>${o}</span></button>`).join('')}<p class="ex" hidden>${q[5]}</p></div>`).join('')+
+  '<h3>I.B. Trả lời ngắn (1,5đ)</h3>'+ss.map((s,i)=>`<div class="q"><b>${s[0]}</b>${area(e+'s'+i,'Câu trả lời (tiếng Anh)')}<div class="key" hidden><p class="ex">${s[1]}</p>${num('s'+i,.75)}<p class="fb" id="fs${i}"></p></div></div>`).join('')+
+  `<h3>II. Thiết kế bài nghe lớp 10 (6đ)</h3><div class="q">Using only the script, design a listening task with 5 items.<blockquote>${u[1]}</blockquote>`+C.map(c=>`<p><b>${c[1]} (${c[2]}đ)</b></p>${area(e+c[0],c[1])}<div class="key" hidden>${num(c[0],c[2])}</div>`).join('')+`<div class="key" hidden><p class="fb" id="fd"></p>${fold('Bài mẫu',`<p style="white-space:pre-line">Purpose: assess Grade 10 students’ ${u[3]}.\n${model(u)}\n\nJustification: valid (every item comes from the script), reliable (fixed key), practical (short, quick to mark), authentic (${u[6]}).</p>`)}</div></div><p><button id="submit">Nộp bài và chấm điểm</button></p><p id="total" role="status"></p>`;
+}
+function sum(){
+  let mc=document.querySelectorAll('[data-x] [data-k][data-p]').length*.25,w=0,miss=0;
+  document.querySelectorAll('input[data-m]').forEach(i=>{if(i.value==='')miss++;w+=Math.min(+i.dataset.m,Math.max(0,+i.value||0))});
+  const t=mc+w;$('total').innerHTML=`<span id="score">Trắc nghiệm ${mc}/2,5 · Phần viết ${w}/7,5 · Tổng ${t}/10</span>${miss?`<br>Còn ${miss} ô điểm phần viết chưa chấm.`:''}`;
+  if(!miss&&t>(+get('best'+cur.e)||0))put('best'+cur.e,t);
+}
+async function grade(){
+  const {e,u,ss}=cur,v=k=>(document.querySelector(`[data-s="${e+k}"]`).value||'(blank)');
+  if(!sample){$('fd').textContent='Chưa chấm tự động được ở đây. Bạn so với đáp án và tự nhập điểm vào các ô.';return}
+  $('fd').textContent='Đang chấm phần viết…';
+  try{
+    const r=await sample.json(`You are a fair, strict lecturer in Language Testing and Assessment. Grade a student's answers. Blank answers get 0. Scores in steps of 0.25. Reply with JSON only: {"s0":number,"s1":number,"p":number,"f":number,"i":number,"q":number,"j":number,"fs0":"feedback","fs1":"feedback","fd":"feedback"}. All feedback in Vietnamese, concrete, naming what lost marks and how to fix it.
+Short answers, max 0.75 each.
+${ss.map((s,i)=>`Q${i}: ${s[0]}\nModel: ${s[1]}\nStudent s${i}: ${v('s'+i)}`).join('\n')}
+Listening task design for Grade 10, script only: "${u[1]}"
+Max: p purpose and construct 1; f format and description 1.5; i instructions 0.5; q five items with key 2 (check every item and key against the script); j justification with validity, reliability, practicality, authenticity 1. Any sound format is acceptable.
+${C.map(c=>`Student ${c[0]}: ${v(c[0])}`).join('\n')}`);
+    if(cur.e!==e)return;
+    [['s0',0],['s1',0],...C].forEach(c=>{if($(c[0])&&r[c[0]]!=null)$(c[0]).value=r[c[0]]});
+    ['fs0','fs1','fd'].forEach(k=>$(k).textContent=r[k]||'');sum();
+  }catch(x){$('fd').textContent='Chấm tự động chưa được. Bạn bấm nộp lại, hoặc tự nhập điểm theo đáp án.'}
+}
+const tabs={'Lý thuyết':theory,'Mẹo':tips,'Đề thi':list,'Tổng ôn':()=>'<h2>Toàn bộ trắc nghiệm</h2>'+shuf(Q).map((q,i)=>`<div class="q"><b>${i+1}. ${q[0]}</b>${shuf(q.slice(1,5)).map((o,j)=>`<button class="o" ${o===q[1]?'data-k':''}><b>${'ABCD'[j]}</b><span>${o}</span></button>`).join('')}<p class="ex" hidden>${q[5]}</p></div>`).join('')+'<h2>25 câu tự luận</h2>'+S.map(s=>fold(s[0],`<p>${s[1]}</p>`)).join('')};
+function wire(){document.querySelectorAll('[data-s]').forEach(t=>{t.value=get(t.dataset.s);t.oninput=()=>put(t.dataset.s,t.value)})}
+function show(n){cur=null;$('view').innerHTML=tabs[n]();document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===n))}
+$('nav').innerHTML=Object.keys(tabs).map(n=>`<button>${n}</button>`).join('');
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b)show(b.textContent)};
+$('view').oninput=e=>{if(e.target.dataset.m)sum()};
+$('view').onclick=e=>{
+  const x=e.target.closest('button');if(!x)return;
+  if(x.dataset.e){$('view').innerHTML=exam(+x.dataset.e);wire();scrollTo(0,0);return}
+  if(x.id==='submit'){
+    document.querySelectorAll('[data-x]').forEach(q=>{q.dataset.d=1;const p=q.querySelector('[data-p]');if(p&&!('k'in p.dataset))p.classList.add('w');q.querySelector('[data-k]').classList.add('r');q.querySelector('.ex').hidden=false});
+    document.querySelectorAll('.key').forEach(k=>k.hidden=false);x.disabled=true;sum();grade().finally(()=>x.disabled=false);return}
+  if(!x.classList.contains('o'))return;
+  const q=x.parentNode;if(q.dataset.d)return;
+  if('x'in q.dataset){q.querySelectorAll('.o').forEach(o=>{delete o.dataset.p;o.style.background=''});x.dataset.p=1;x.style.background='var(--line)';return}
+  q.dataset.d=1;if(!('k'in x.dataset))x.classList.add('w');q.querySelector('[data-k]').classList.add('r');q.querySelector('.ex').hidden=false;
+};
+show('Đề thi');
+</script></body></html>
